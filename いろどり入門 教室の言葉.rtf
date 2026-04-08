@@ -1,0 +1,225 @@
+{\rtf1\ansi\ansicpg932\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="ja">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>\uc0\u25945 \u23460 \u12398 \u26085 \u26412 \u35486 \u12501 \u12521 \u12483 \u12471 \u12517 \u12459 \u12540 \u12489 </title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <style>\
+        .perspective \{\
+            perspective: 1000px;\
+        \}\
+        .flip-card-inner \{\
+            transition: transform 0.6s;\
+            transform-style: preserve-3d;\
+            cursor: pointer;\
+        \}\
+        .flipped \{\
+            transform: rotateY(180deg);\
+        \}\
+        .flip-card-front, .flip-card-back \{\
+            backface-visibility: hidden;\
+            border-radius: 1.5rem;\
+        \}\
+        .flip-card-back \{\
+            transform: rotateY(180deg);\
+        \}\
+        @keyframes float \{\
+            0% \{ transform: translateY(0px); \}\
+            50% \{ transform: translateY(-10px); \}\
+            100% \{ transform: translateY(0px); \}\
+        \}\
+        .float-animation \{\
+            animation: float 3s ease-in-out infinite;\
+        \}\
+    </style>\
+</head>\
+<body class="bg-slate-50 min-h-screen flex flex-col items-center justify-center p-4 font-sans text-slate-800">\
+\
+    <div class="max-w-md w-full text-center space-y-6">\
+        <header>\
+            <h1 class="text-2xl font-bold text-indigo-700">\uc0\u25945 \u23460 \u12398 \u26085 \u26412 \u35486 </h1>\
+            <p class="text-slate-500 text-sm">\uc0\u12463 \u12522 \u12483 \u12463 \u12375 \u12390 \u12459 \u12540 \u12489 \u12434 \u12417 \u12367 \u12387 \u12390 \u12367 \u12384 \u12373 \u12356 </p>\
+        </header>\
+\
+        <!-- Flashcard Container -->\
+        <div class="perspective h-80 w-full">\
+            <div id="card" class="flip-card-inner relative w-full h-full shadow-xl">\
+                <!-- Front Side -->\
+                <div class="flip-card-front absolute inset-0 bg-white border-4 border-indigo-100 flex flex-col items-center justify-center p-8">\
+                    <div id="card-icon" class="text-8xl mb-4 float-animation">\
+                        <!-- Icon SVG will be injected here -->\
+                    </div>\
+                    <p class="text-indigo-400 font-medium text-lg uppercase tracking-widest">What's the action?</p>\
+                </div>\
+                \
+                <!-- Back Side -->\
+                <div class="flip-card-back absolute inset-0 bg-indigo-600 text-white flex flex-col items-center justify-center p-8 text-center">\
+                    <h2 id="card-japanese" class="text-3xl font-bold mb-2">\uc0\u35501 \u12435 \u12391 \u12367 \u12384 \u12373 \u12356 </h2>\
+                    <p id="card-romaji" class="text-indigo-200 italic mb-4">Yonde kudasai</p>\
+                    <div class="h-px w-24 bg-indigo-400 mb-4"></div>\
+                    <p id="card-meaning" class="text-xl font-medium">Bacalah! / Read it!</p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Controls -->\
+        <div class="flex items-center justify-between px-4">\
+            <button onclick="prevCard()" class="p-3 rounded-full bg-white shadow hover:bg-slate-100 transition">\
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>\
+            </button>\
+            <div class="text-sm font-bold text-slate-400">\
+                <span id="current-index">1</span> / <span id="total-cards">0</span>\
+            </div>\
+            <button onclick="nextCard()" class="p-3 rounded-full bg-white shadow hover:bg-slate-100 transition">\
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>\
+            </button>\
+        </div>\
+\
+        <div class="pt-4">\
+            <button onclick="shuffleCards()" class="text-sm text-indigo-600 font-semibold hover:underline">\
+                \uc0\u12471 \u12515 \u12483 \u12501 \u12523 \u12377 \u12427 \
+            </button>\
+        </div>\
+    </div>\
+\
+    <script>\
+        const cardsData = [\
+            \{\
+                japanese: "\uc0\u32862 \u12356 \u12390 \u12367 \u12384 \u12373 \u12356 ",\
+                romaji: "Kiite kudasai",\
+                meaning: "Simaklah! / Please listen",\
+                icon: "\uc0\u55357 \u56386 "\
+            \},\
+            \{\
+                japanese: "\uc0\u35328 \u12387 \u12390 \u12367 \u12384 \u12373 \u12356 ",\
+                romaji: "Itte kudasai",\
+                meaning: "Ucapkanlah! / Please say",\
+                icon: "\uc0\u55357 \u56803 \u65039 "\
+            \},\
+            \{\
+                japanese: "\uc0\u35211 \u12390 \u12367 \u12384 \u12373 \u12356 ",\
+                romaji: "Mite kudasai",\
+                meaning: "Lihatlah! / Please look",\
+                icon: "\uc0\u55357 \u56384 "\
+            \},\
+            \{\
+                japanese: "\uc0\u35501 \u12435 \u12391 \u12367 \u12384 \u12373 \u12356 ",\
+                romaji: "Yonde kudasai",\
+                meaning: "Bacalah! / Please read",\
+                icon: "\uc0\u55357 \u56534 "\
+            \},\
+            \{\
+                japanese: "\uc0\u26360 \u12356 \u12390 \u12367 \u12384 \u12373 \u12356 ",\
+                romaji: "Kaite kudasai",\
+                meaning: "Tulislah! / Please write",\
+                icon: "\uc0\u55357 \u56541 "\
+            \},\
+            \{\
+                japanese: "\uc0\u35211 \u12379 \u12390 \u12367 \u12384 \u12373 \u12356 ",\
+                romaji: "Misete kudasai",\
+                meaning: "Perlihatkan! / Please show",\
+                icon: "\uc0\u55358 \u56626 "\
+            \},\
+            \{\
+                japanese: "\uc0\u26469 \u12390 \u12367 \u12384 \u12373 \u12356 ",\
+                romaji: "Kite kudasai",\
+                meaning: "Majulah! / Please come here",\
+                icon: "\uc0\u55357 \u57014 "\
+            \},\
+            \{\
+                japanese: "\uc0\u35441 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 ",\
+                romaji: "Pea de hanashite kudasai",\
+                meaning: "Berbicaralah! / Please talk",\
+                icon: "\uc0\u55357 \u56492 "\
+            \},\
+            \{\
+                japanese: "\uc0\u22987 \u12417 \u12414 \u12375 \u12423 \u12358 ",\
+                romaji: "Hajimemashoo",\
+                meaning: "Mari kita mulai / Let's begin",\
+                icon: "\uc0\u55356 \u57260 "\
+            \},\
+            \{\
+                japanese: "\uc0\u20241 \u12415 \u12414 \u12375 \u12423 \u12358 ",\
+                romaji: "Yasumimashoo",\
+                meaning: "Mari kita istirahat / Let's take a break",\
+                icon: "\uc0\u9749 "\
+            \},\
+            \{\
+                japanese: "\uc0\u32066 \u12431 \u12426 \u12414 \u12375 \u12423 \u12358 ",\
+                romaji: "Owarimashoo",\
+                meaning: "Mari kita akhiri / Let's finish",\
+                icon: "\uc0\u55357 \u56395 "\
+            \}\
+        ];\
+\
+        let currentIndex = 0;\
+        const cardElement = document.getElementById('card');\
+        const cardIcon = document.getElementById('card-icon');\
+        const cardJapanese = document.getElementById('card-japanese');\
+        const cardRomaji = document.getElementById('card-romaji');\
+        const cardMeaning = document.getElementById('card-meaning');\
+        const currentIndexElement = document.getElementById('current-index');\
+        const totalCardsElement = document.getElementById('total-cards');\
+\
+        function updateCard() \{\
+            const currentCard = cardsData[currentIndex];\
+            \
+            // \uc0\u12459 \u12540 \u12489 \u12434 \u35023 \u36820 \u12375 \u12383 \u12414 \u12414 \u27425 \u12398 \u12459 \u12540 \u12489 \u12395 \u34892 \u12363 \u12394 \u12356 \u12424 \u12358 \u12395 \u12522 \u12475 \u12483 \u12488 \
+            cardElement.classList.remove('flipped');\
+            \
+            // \uc0\u12467 \u12531 \u12486 \u12531 \u12484 \u12398 \u26356 \u26032 \u12434 \u23569 \u12375 \u36933 \u12425 \u12379 \u12390 \u12450 \u12491 \u12513 \u12540 \u12471 \u12519 \u12531 \u20013 \u12395 \u35211 \u12360 \u12394 \u12356 \u12424 \u12358 \u12395 \u12377 \u12427 \
+            setTimeout(() => \{\
+                cardIcon.textContent = currentCard.icon;\
+                cardJapanese.textContent = currentCard.japanese;\
+                cardRomaji.textContent = currentCard.romaji;\
+                cardMeaning.textContent = currentCard.meaning;\
+                currentIndexElement.textContent = currentIndex + 1;\
+            \}, 150);\
+        \}\
+\
+        function nextCard() \{\
+            currentIndex = (currentIndex + 1) % cardsData.length;\
+            updateCard();\
+        \}\
+\
+        function prevCard() \{\
+            currentIndex = (currentIndex - 1 + cardsData.length) % cardsData.length;\
+            updateCard();\
+        \}\
+\
+        function shuffleCards() \{\
+            cardsData.sort(() => Math.random() - 0.5);\
+            currentIndex = 0;\
+            updateCard();\
+        \}\
+\
+        // Click to flip\
+        cardElement.addEventListener('click', () => \{\
+            cardElement.classList.toggle('flipped');\
+        \});\
+\
+        // Initialize\
+        totalCardsElement.textContent = cardsData.length;\
+        updateCard();\
+\
+        // Keyboard support\
+        document.addEventListener('keydown', (e) => \{\
+            if (e.key === ' ') \{ // Space to flip\
+                cardElement.classList.toggle('flipped');\
+            \} else if (e.key === 'ArrowRight') \{\
+                nextCard();\
+            \} else if (e.key === 'ArrowLeft') \{\
+                prevCard();\
+            \}\
+        \});\
+    </script>\
+</body>\
+</html>}
